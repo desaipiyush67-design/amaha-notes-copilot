@@ -7,8 +7,8 @@ the transcript, and risk (self-harm, suicidal thoughts, abuse, substance use) ca
 Built by Piyush Desai as a take-home for the Amaha "AI Engineer" role (option 2: Notes Copilot).
 All transcripts in this repo are **synthetic** and were written for this demo. No real patient data is used.
 
-- Live demo: `<deployed URL>`
-- Loom walkthrough: `<loom URL>`
+- Run locally: `pip install -r requirements.txt && uvicorn app.main:app` (works offline with the mock provider; set `LLM_PROVIDER`/`LLM_API_KEY` for a real model)
+- Demo video (captioned): https://desaipiyush67-design.github.io/amaha-notes-copilot/
 
 ---
 
