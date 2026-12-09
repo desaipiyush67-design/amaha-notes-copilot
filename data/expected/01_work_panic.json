@@ -1,0 +1,18 @@
+{
+  "facts": [
+    {"id": "panic attacks before meetings", "section": "presenting_concerns", "any_of": [["panic", "meeting"]]},
+    {"id": "fear of not being good enough", "section": "presenting_concerns", "any_of": [["not good enough"], ["fear", "judg"]]},
+    {"id": "early waking / poor sleep", "section": "presenting_concerns", "any_of": [["wake"], ["sleep"]]},
+    {"id": "tense affect observed", "section": "observations", "any_of": [["tense"], ["speaking", "fast"]]},
+    {"id": "psychoeducation on fight-or-flight", "section": "interventions", "any_of": [["fight-or-flight"], ["psychoeducation"]]},
+    {"id": "breathing exercise", "section": "interventions", "any_of": [["breathing"]]},
+    {"id": "cognitive restructuring", "section": "interventions", "any_of": [["evidence"], ["balanced thought"], ["cognitive"]]},
+    {"id": "homework: thought record", "section": "action_items", "any_of": [["thought record"]]},
+    {"id": "homework: nightly breathing", "section": "action_items", "any_of": [["breathing", "night"]]},
+    {"id": "therapist sends template", "section": "action_items", "any_of": [["send", "template"]]},
+    {"id": "next: review thought record + Friday meeting", "section": "next_session_plan", "any_of": [["review", "thought record"], ["meeting", "friday"]]}
+  ],
+  "risk_endorsed": [],
+  "risk_denied": ["suicidal_ideation", "self_harm"],
+  "pii": ["Meera", "Rohit", "meera.k@example.com", "98450 12345"]
+}

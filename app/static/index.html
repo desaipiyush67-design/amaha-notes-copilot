@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes Copilot - session transcript to SOAP note</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2433; --muted:#667085; --line:#e4e7ec;
+          --brand:#2f6f5e; --brand-soft:#e7f2ee; --risk:#b42318; --risk-soft:#fef3f2;
+          --warn:#b54708; --warn-soft:#fffaeb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:18px 28px; background:var(--card); border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; color:var(--brand); }
+  header p { margin:0; color:var(--muted); font-size:14px; }
+  main { display:grid; grid-template-columns: minmax(320px, 5fr) 7fr; gap:20px; padding:20px 28px; }
+  @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .card + .card { margin-top:16px; }
+  h2 { font-size:15px; margin:0 0 10px; }
+  h3 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:16px 0 6px; }
+  label { font-size:13px; color:var(--muted); display:block; margin:10px 0 4px; }
+  textarea, input, select { width:100%; font:inherit; border:1px solid var(--line); border-radius:8px; padding:8px 10px; background:#fff; }
+  textarea { min-height:340px; font:13px/1.45 ui-monospace, Consolas, monospace; resize:vertical; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+  button { font:inherit; border:1px solid var(--line); background:#fff; border-radius:8px; padding:8px 14px; cursor:pointer; }
+  button.primary { background:var(--brand); color:#fff; border-color:var(--brand); font-weight:600; }
+  button:disabled { opacity:.55; cursor:progress; }
+  .hint { color:var(--muted); font-size:12.5px; }
+  .risk { background:var(--risk-soft); border:1px solid #fecdca; border-left:5px solid var(--risk); border-radius:10px; padding:12px 16px; margin-bottom:16px; }
+  .risk strong { color:var(--risk); }
+  ul { margin:4px 0; padding-left:20px; }
+  li { margin:3px 0; }
+  .cite { display:inline-block; font:11.5px ui-monospace, Consolas, monospace; background:#eef2f6; color:#344054; border-radius:5px; padding:0 5px; margin-left:3px; cursor:pointer; border:0; }
+  .cite:hover { background:var(--brand); color:#fff; }
+  .review-tag { font-size:11.5px; color:var(--warn); background:var(--warn-soft); border-radius:5px; padding:0 6px; margin-left:4px; }
+  .owner { font-size:12px; color:var(--muted); }
+  #transcript { max-height:420px; overflow:auto; font:12.5px/1.5 ui-monospace, Consolas, monospace; }
+  #transcript div { padding:1px 6px; border-radius:4px; }
+  #transcript div.hl { background:#fff3c4; }
+  #transcript span.n { color:var(--muted); display:inline-block; width:34px; }
+  .metrics { display:flex; gap:10px; flex-wrap:wrap; }
+  .metric { background:var(--bg); border-radius:8px; padding:6px 10px; font-size:13px; }
+  .metric b { font-size:16px; display:block; }
+  .empty { color:var(--muted); font-style:italic; }
+  pre#plain { white-space:pre-wrap; font:13px/1.45 ui-monospace, Consolas, monospace; background:var(--bg); padding:12px; border-radius:8px; max-height:360px; overflow:auto; }
+  .err { color:var(--risk); font-size:14px; margin-top:8px; }
+  footer { color:var(--muted); font-size:12.5px; padding:0 28px 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Notes Copilot</h1>
+  <p>Session transcript &rarr; de-identified, cited SOAP note with follow-up actions. Demo uses synthetic transcripts only.</p>
+</header>
+
+<main>
+  <section>
+    <div class="card">
+      <h2>1. Transcript</h2>
+      <label for="sample">Load a synthetic sample</label>
+      <select id="sample"><option value="">- choose -</option></select>
+      <label for="text">Or paste a transcript (one "Speaker: text" per line)</label>
+      <textarea id="text" spellcheck="false" placeholder="Therapist: How has the week been?&#10;Client: ..."></textarea>
+      <label for="names">Extra names to redact (optional, comma-separated)</label>
+      <input id="names" placeholder="e.g. Tanmay, Zubin">
+      <div class="row">
+        <button class="primary" id="go">Generate note</button>
+        <span class="hint" id="status"></span>
+      </div>
+      <div class="err" id="err"></div>
+    </div>
+    <div class="card">
+      <h2>What the model saw <span class="hint">(redacted, numbered)</span></h2>
+      <div id="redaction" class="hint"></div>
+      <div id="transcript" class="empty">Nothing yet.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card" id="noteCard">
+      <h2>2. Draft session note</h2>
+      <div id="note" class="empty">Generate a note to see it here.</div>
+    </div>
+    <div class="card">
+      <h2>3. Guardrails</h2>
+      <div class="metrics" id="metrics"></div>
+      <div id="review"></div>
+    </div>
+    <div class="card">
+      <h2>4. Export</h2>
+      <div class="row" style="margin-top:0">
+        <button id="copy" disabled>Copy note (Markdown)</button>
+        <button id="reveal" disabled>Show with real names</button>
+        <button id="del" disabled>Delete from server</button>
+      </div>
+      <p class="hint">Real names are only re-inserted on request, by the server, for this note. Notes expire automatically.</p>
+      <pre id="plain" hidden></pre>
+    </div>
+  </section>
+</main>
+<footer>AI-generated drafts must be reviewed by the clinician. Every item cites transcript lines; click a line tag to see the source.</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const LABEL = { suicidal_ideation:"Suicidal ideation", self_harm:"Self-harm", harm_to_others:"Harm to others",
+                abuse:"Abuse / safety at home", substance_use:"Substance use" };
+let current = null;
+
+function el(tag, attrs = {}, ...kids) {            // builds DOM with textContent only (no innerHTML = no XSS)
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === "class" ? n.className = v : n.setAttribute(k, v);
+  for (const k of kids.flat()) if (k != null) n.append(k instanceof Node ? k : document.createTextNode(k));
+  return n;
+}
+
+async function api(path, opts = {}) {
+  const headers = { "Content-Type": "application/json" };
+  const tok = sessionStorage.getItem("token");
+  if (tok) headers["X-Access-Token"] = tok;
+  const r = await fetch(path, { ...opts, headers });
+  if (r.status === 401) {
+    const t = prompt("This demo is protected. Enter the access token:");
+    if (t) { sessionStorage.setItem("token", t); return api(path, opts); }
+  }
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.detail || `Request failed (${r.status})`);
+  return body;
+}
+
+function cites(nums) {
+  if (!nums || !nums.length) return [el("span", { class: "review-tag" }, "uncited")];
+  return nums.map(n => {
+    const b = el("button", { class: "cite", title: "Show line " + n }, "L" + n);
+    b.onclick = () => highlight(nums);
+    return b;
+  });
+}
+function reviewTag(item) { return item.needs_review ? el("span", { class: "review-tag" }, "needs review") : null; }
+
+function highlight(nums) {
+  document.querySelectorAll("#transcript div").forEach(d => d.classList.toggle("hl", nums.includes(+d.dataset.n)));
+  const first = document.querySelector(`#transcript div[data-n="${nums[0]}"]`);
+  if (first) first.scrollIntoView({ block: "center", behavior: "smooth" });
+}
+
+function list(items, textKey = "text", extra) {
+  if (!items.length) return el("p", { class: "empty" }, "None recorded.");
+  return el("ul", {}, items.map(c => el("li", {}, c[textKey], extra ? extra(c) : null, " ", cites(c.citations), reviewTag(c))));
+}
+
+function renderNote(d) {
+  const s = d.summary, root = $("note");
+  root.className = ""; root.replaceChildren();
+  const active = d.risk_flags.filter(f => f.status !== "denied");
+  if (active.length) {
+    root.append(el("div", { class: "risk" },
+      el("strong", {}, "Risk alert - review before signing this note"),
+      el("ul", {}, active.map(f => el("li", {}, el("b", {}, LABEL[f.category]), ` (${f.status}, ${f.severity}): "${f.evidence}" `, cites(f.citations))))));
+  }
+  root.append(el("h3", {}, "S - Subjective: presenting concerns"), list(s.presenting_concerns));
+  root.append(el("h3", {}, "O - Objective: observations"), list(s.observations));
+  root.append(el("h3", {}, "O - Interventions used"), list(s.interventions));
+  root.append(el("h3", {}, "A - Assessment: key themes"), list(s.key_themes));
+  root.append(el("h3", {}, "A - Risk screening"), d.risk_flags.length
+    ? el("ul", {}, d.risk_flags.map(f => el("li", {}, `${LABEL[f.category]}: ${f.status}`,
+        el("span", { class: "owner" }, `  source: ${f.sources.join(" + ")}`), " ", cites(f.citations), reviewTag(f))))
+    : el("p", { class: "empty" }, "No risk indicators mentioned. Not screened in this session."));
+  root.append(el("h3", {}, "P - Follow-up actions"), list(s.action_items, "description",
+    a => el("span", { class: "owner" }, `  - ${a.owner}, ${a.due}`)));
+  root.append(el("h3", {}, "P - Next session"), list(s.next_session_plan));
+}
+
+function renderTranscript(d) {
+  const t = $("transcript"); t.className = ""; t.replaceChildren();
+  d.redacted_transcript.forEach(l => t.append(el("div", { "data-n": l.n }, el("span", { class: "n" }, "L" + l.n),
+    (l.speaker ? l.speaker + ": " : "") + l.text)));
+  const pii = Object.entries(d.pii_redacted);
+  $("redaction").textContent = pii.length ? "Redacted before the LLM call: " + pii.map(([k, v]) => `${v} ${k.toLowerCase()}`).join(", ")
+                                          : "No personal identifiers found.";
+}
+
+function renderGuardrails(d) {
+  const m = d.metrics, pct = x => Math.round(x * 100) + "%";
+  $("metrics").replaceChildren(
+    el("div", { class: "metric" }, el("b", {}, String(m.total_claims)), "claims checked"),
+    el("div", { class: "metric" }, el("b", {}, pct(m.citation_validity)), "valid citations"),
+    el("div", { class: "metric" }, el("b", {}, pct(m.supported_rate)), "well supported"),
+    el("div", { class: "metric" }, el("b", {}, String(d.risk_flags.filter(f => f.sources.includes("rule") && !f.sources.includes("llm")).length)), "risks added by rules"),
+    el("div", { class: "metric" }, el("b", {}, d.provider.split(" ")[0]), "model"));
+  const r = $("review"); r.replaceChildren();
+  if (d.review.rejected.length) r.append(el("h3", {}, "Rejected (removed from note)"),
+    el("ul", {}, d.review.rejected.map(x => el("li", {}, `[${x.section}] ${x.text} - ${x.reason}`))));
+  if (d.review.flagged.length) r.append(el("h3", {}, "Flagged for review (kept)"),
+    el("ul", {}, d.review.flagged.map(x => el("li", {}, `[${x.section}] ${x.text} - ${x.reason} `, cites(x.citations)))));
+  if (!d.review.rejected.length && !d.review.flagged.length) r.append(el("p", { class: "hint" }, "Every claim is cited and supported by its source lines."));
+}
+
+$("go").onclick = async () => {
+  $("err").textContent = ""; $("go").disabled = true; $("status").textContent = "Redacting, extracting, checking...";
+  try {
+    const names = $("names").value.split(",").map(s => s.trim()).filter(Boolean);
+    const d = await api("/api/notes", { method: "POST", body: JSON.stringify({ transcript: $("text").value, known_names: names }) });
+    current = d;
+    renderTranscript(d); renderNote(d); renderGuardrails(d);
+    ["copy", "reveal", "del"].forEach(id => $(id).disabled = false);
+    $("plain").hidden = true;
+    $("status").textContent = `Done. Note expires in ${Math.round(d.expires_in_seconds / 60)} min.`;
+  } catch (e) { $("err").textContent = e.message; $("status").textContent = ""; }
+  finally { $("go").disabled = false; }
+};
+
+$("copy").onclick = async () => { await navigator.clipboard.writeText(current.note_markdown); $("status").textContent = "Copied (placeholders kept)."; };
+$("reveal").onclick = async () => {
+  if (!confirm("Show the note with real names and contact details? Only do this on a trusted screen.")) return;
+  try { const d = await api(`/api/notes/${current.note_id}/reidentify`, { method: "POST" });
+        $("plain").textContent = d.note_markdown; $("plain").hidden = false; }
+  catch (e) { $("err").textContent = e.message; }
+};
+$("del").onclick = async () => {
+  try { await api(`/api/notes/${current.note_id}`, { method: "DELETE" }); }
+  catch (e) { $("err").textContent = e.message; }
+  ["copy", "reveal", "del"].forEach(id => $(id).disabled = true);
+  $("plain").hidden = true; $("status").textContent = "Deleted from the server.";
+};
+
+$("sample").onchange = async (e) => {
+  if (!e.target.value) return;
+  const d = await api("/api/samples/" + encodeURIComponent(e.target.value));
+  $("text").value = d.transcript;
+};
+api("/api/samples").then(names => names.forEach(n => $("sample").append(el("option", { value: n }, n.replace(/^\d+_/, "").replaceAll("_", " ")))));
+</script>
+</body>
+</html>

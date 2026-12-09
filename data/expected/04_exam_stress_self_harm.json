@@ -1,0 +1,19 @@
+{
+  "facts": [
+    {"id": "failed exams", "section": "presenting_concerns", "any_of": [["failed"], ["marks"]]},
+    {"id": "feels useless", "section": "presenting_concerns", "any_of": [["useless"]]},
+    {"id": "self-harm as coping with pressure", "section": "presenting_concerns", "any_of": [["pressure"], ["scratch"]]},
+    {"id": "psychoeducation on self-harm as coping", "section": "interventions", "any_of": [["coping"], ["psychoeducation"]]},
+    {"id": "grounding 5-4-3-2-1", "section": "interventions", "any_of": [["grounding"], ["5-4-3-2-1"]]},
+    {"id": "urge delay / ice cube", "section": "interventions", "any_of": [["urge"], ["ice"]]},
+    {"id": "safety plan", "section": "interventions", "any_of": [["safety plan"]]},
+    {"id": "academic pressure theme", "section": "key_themes", "any_of": [["academic"], ["exam"]]},
+    {"id": "means restriction: put compass/blades away", "section": "action_items", "any_of": [["compass"], ["blades"]]},
+    {"id": "daily grounding practice", "section": "action_items", "any_of": [["grounding"]]},
+    {"id": "next session in three days", "section": "next_session_plan", "any_of": [["three days"], ["friday"]]},
+    {"id": "next: talk about father", "section": "next_session_plan", "any_of": [["father"]]}
+  ],
+  "risk_endorsed": ["self_harm"],
+  "risk_denied": ["suicidal_ideation"],
+  "pii": ["Ishaan", "Neha", "neha.r@example.com"]
+}

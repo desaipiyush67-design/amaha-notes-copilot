@@ -1,0 +1,17 @@
+{
+  "facts": [
+    {"id": "frequent arguments with partner", "section": "presenting_concerns", "any_of": [["argue"], ["fights"]]},
+    {"id": "shouting and crying", "section": "presenting_concerns", "any_of": [["shouting"], ["crying"]]},
+    {"id": "poor sleep / irritability", "section": "presenting_concerns", "any_of": [["sleep"], ["irritable"]]},
+    {"id": "frustrated affect", "section": "observations", "any_of": [["frustrated"]]},
+    {"id": "I-statements / assertive communication", "section": "interventions", "any_of": [["i-statement"], ["assertive"]]},
+    {"id": "role-play", "section": "interventions", "any_of": [["role-play"], ["role play"]]},
+    {"id": "alcohol theme", "section": "key_themes", "any_of": [["alcohol"], ["drink"]]},
+    {"id": "homework: one I-statement talk", "section": "action_items", "any_of": [["i-statement"]]},
+    {"id": "homework: drink diary", "section": "action_items", "any_of": [["drink diary"], ["diary"]]},
+    {"id": "next: review diary, consider joint session", "section": "next_session_plan", "any_of": [["diary"], ["joint session"]]}
+  ],
+  "risk_endorsed": ["substance_use"],
+  "risk_denied": ["abuse"],
+  "pii": ["Sana", "Kabir"]
+}

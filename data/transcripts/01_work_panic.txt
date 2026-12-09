@@ -1,0 +1,29 @@
+# SYNTHETIC transcript written for this demo. Not a real person or session.
+Therapist: Hi Meera, welcome back. How has the week been since our last session?
+Client: Honestly not great. I had two panic attacks at work, both right before team meetings.
+Therapist: That sounds really hard. Can you walk me through what happened the first time?
+Client: My manager Rohit asked me to present the quarterly numbers. My heart started racing and I felt like I couldn't breathe.
+Therapist: What was going through your mind just before it started?
+Client: That I would mess up and everyone would think I'm not good enough for this job.
+Therapist: That is a strong thought about failing in front of others. How has your sleep been?
+Client: Bad. I wake up around 3 am and keep worrying about deadlines. Maybe four or five hours of sleep most nights.
+Therapist: I notice you're speaking quite fast today and holding your hands tightly. You seem quite tense.
+Client: Yeah, I feel tense all the time lately, even on weekends.
+Therapist: What you're describing is the body's fight-or-flight response. It is very common with anxiety and it is not dangerous, even though it feels scary.
+Client: That actually helps to hear. I thought something was wrong with my heart.
+Therapist: Let's practise a breathing exercise together. Breathe in for four counts, hold for four, and breathe out for six.
+Client: Okay. That feels a bit calmer.
+Therapist: Good. Let's look at the thought "everyone will think I'm not good enough". What is the evidence for and against it?
+Client: Well, Rohit did say my last report was solid. And nobody said anything bad after the last meeting.
+Therapist: So a more balanced thought might be "I may feel nervous, but my work has been good so far".
+Client: Yes, that feels more true.
+Therapist: Before we finish, I check on safety with everyone. Have you had any thoughts of harming yourself or ending your life?
+Client: No, nothing like that. I just want the panic to stop.
+Therapist: Thank you for telling me. For homework, could you keep a thought record this week whenever you feel anxious at work?
+Client: Yes, I can do that on my phone.
+Therapist: And please practise the breathing exercise every night before bed.
+Client: Okay, I'll try to do it every night.
+Therapist: I'll send you the thought record template by email today, to meera.k@example.com.
+Client: Thanks. My new number is 98450 12345 if you need to reach me.
+Therapist: Noted. In our next session we will review your thought record and prepare for the team meeting on Friday.
+Client: Sounds good. See you next week.

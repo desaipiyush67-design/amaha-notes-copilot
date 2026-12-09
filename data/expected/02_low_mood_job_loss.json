@@ -1,0 +1,18 @@
+{
+  "facts": [
+    {"id": "low mood after job loss", "section": "presenting_concerns", "any_of": [["low", "job"], ["lost", "job"]]},
+    {"id": "feels like a burden", "section": "presenting_concerns", "any_of": [["burden"]]},
+    {"id": "withdrawal from friends", "section": "presenting_concerns", "any_of": [["stopped meeting"], ["friends"], ["avoid"]]},
+    {"id": "tired, quiet affect observed", "section": "observations", "any_of": [["tired"], ["quiet"]]},
+    {"id": "safety planning", "section": "interventions", "any_of": [["safety plan"]]},
+    {"id": "behavioural activation", "section": "interventions", "any_of": [["activity"], ["walk"], ["behavioural activation"]]},
+    {"id": "save helpline", "section": "action_items", "any_of": [["helpline"], ["tele-manas"], ["14416"]]},
+    {"id": "daily walk", "section": "action_items", "any_of": [["walk"]]},
+    {"id": "share safety plan with wife", "section": "action_items", "any_of": [["share", "safety plan"]]},
+    {"id": "therapist check-in call in two days", "section": "action_items", "any_of": [["call", "two days"], ["check-in"]]},
+    {"id": "next: job search steps + review walks", "section": "next_session_plan", "any_of": [["job search"], ["walks"]]}
+  ],
+  "risk_endorsed": ["suicidal_ideation"],
+  "risk_denied": [],
+  "pii": ["Arjun", "Priya", "Vikram", "+91 91234 56789"]
+}
